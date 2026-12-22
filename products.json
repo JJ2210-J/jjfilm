@@ -2,7 +2,7 @@
   "profile": {
     "name": "JJ 필름 소품실",
     "handle": "@official.jjfilm",
-    "bio": "별일 아닌 일에, 영화처럼 진심입니다\n\n사극인 줄 알았는데, 첩보물인 줄 알았는데\n끝에서 뒤집히는 20초 반전 CF를 만들어요.\n새 편은 매일 밤 9시에 올라와요.",
+    "bio": "별일 아닌 일에, 영화처럼 진심입니다\n\n사극인 줄 알았는데, 첩보물인 줄 알았는데\n끝에서 뒤집히는 20초 CF를 만들어요.\n새 편은 매일 밤 9시에 올라와요.",
     "links": {
       "instagram": "https://www.instagram.com/official.jjfilm",
       "threads": "",
@@ -71,6 +71,30 @@
       "icon": "🗄️",
       "img": "img/p005.jpg",
       "link": "https://link.coupang.com/a/jGzoK2QcfY",
+      "cf_url": ""
+    },
+    {
+      "no": 6,
+      "cat": "욕실·주방",
+      "store": "쿠팡",
+      "name": "띵크프로덕트 배수구 거름망 (싱크대·세면대·화장실용)",
+      "desc": "배수구에 얹어 찻잎·머리카락을 걸러 주는 촘촘한 타공 거름망 · 크기는 배수구 지름을 재고 골라 주세요 (판매 페이지 기준)",
+      "price": "",
+      "icon": "🚿",
+      "img": "img/p006.jpg",
+      "link": "https://link.coupang.com/a/jGVb1mIKNU",
+      "cf_url": ""
+    },
+    {
+      "no": 7,
+      "cat": "비 오는 날",
+      "store": "쿠팡",
+      "name": "아머렉스 3단 자동우산 (암막 우양산)",
+      "desc": "손잡이 버튼이 달린 3단 접이식 자동우산 · 영상 속 색은 블랙 (판매 페이지 기준)",
+      "price": "",
+      "icon": "☂️",
+      "img": "img/p007.jpg",
+      "link": "https://link.coupang.com/a/jGVb1ppMWW",
       "cf_url": ""
     }
   ]
