@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>JJ 필름 JJ FILM · 영화처럼 보는 제품 CF</title>
-<meta name="description" content="별일 아닌 일에, 영화처럼 진심입니다. AI로 만든 짧은 반전 CF 속 제품을 번호로 찾는 허브.">
+<meta name="description" content="별일 아닌 일에, 영화처럼 진심입니다. 끝에서 뒤집히는 20초 반전 CF 속 제품을 번호로 찾아보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="JJ 필름 JJ FILM">
 <meta property="og:description" content="별일 아닌 일에, 영화처럼 진심입니다 · AI 생성 CF 속 제품 모음">
@@ -181,7 +181,7 @@
     <h1 class="name" id="name">JJ 필름</h1>
     <div class="handle" id="handle">@official.jjfilm</div>
     <p class="bio" id="bio" hidden></p>
-    <div class="ai-notice" id="aiNoticeBox" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">AI로 만든 짧은 반전 CF 속 제품을<br>번호로 찾아볼 수 있어요.</span></div>
+    <div class="ai-notice" id="aiNoticeBox" role="note"><span class="mark" aria-hidden="true">AI</span><span id="aiNotice">영상 끝에 나온 번호를 아래에서 찾으면<br>영화 속 그 제품을 바로 볼 수 있어요.</span></div>
     <nav class="socials" id="socials" aria-label="JJ 필름 채널"></nav>
   </header>
 
@@ -215,9 +215,9 @@
 "use strict";
 
 /* ===== 방문 분석 (GoatCounter) =====
-   GOATCOUNTER_CODE = goatcounter.com 에 이 허브용으로 새로 가입해 정한 사이트 코드. 비어 있으면 분석 스크립트를 아예 부르지 않음.
+   GOATCOUNTER_CODE 가 비어 있으면 분석 스크립트를 아예 부르지 않음.
    쿠키·개인정보 없이 방문 수·유입 경로·클릭만 셈. */
-const GOATCOUNTER_CODE = "";
+const GOATCOUNTER_CODE = "jjpick";   // 12-22 JJ Pick 집계에 같이 싣되 경로 앞에 film/ 을 붙여 따로 셈
 
 const params = new URLSearchParams(location.search);
 const IS_LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -250,7 +250,7 @@ try { sessionStorage.setItem("jjfilm_source", SOURCE); } catch(e){}
 if (GOATCOUNTER_CODE) {
   // 경로엔 플랫폼만 남김 — fbclid·utm_* 같은 방문자별 꼬리가 경로를 조각내지 않게.
   window.goatcounter = {
-    path:     function(){ return location.pathname + (SOURCE !== "direct" ? "?from=" + SOURCE : ""); },
+    path:     function(){ return "film/" + (SOURCE !== "direct" ? "?from=" + SOURCE : ""); },
     referrer: function(r){ return SOURCE !== "direct" ? SOURCE : r; }
   };
   const gs = document.createElement("script");
@@ -267,16 +267,16 @@ function track(event, data){
     if (window.goatcounter && window.goatcounter.count) {
       if (event === "product_click") {
         window.goatcounter.count({ event:true,
-          path:  "click/" + SOURCE + "/" + (payload.no || "") + "/" + (payload.name || ""),
+          path:  "film/click/" + SOURCE + "/" + (payload.no || "") + "/" + (payload.name || ""),
           title: (payload.store || "") + " · " + (payload.name || "") + " (" + SOURCE + ")" });
       } else if (event === "social_click") {
         window.goatcounter.count({ event:true,
-          path:  "click/" + SOURCE + "/social/" + (payload.channel || "etc"),
+          path:  "film/click/" + SOURCE + "/social/" + (payload.channel || "etc"),
           title: "social:" + (payload.channel || "etc") + " (" + SOURCE + ")" });
       } else if (event === "search") {
         const slen = Number(payload.len) || 0;
         window.goatcounter.count({ event:true,
-          path:  "search/" + SOURCE + "/" + slen,
+          path:  "film/search/" + SOURCE + "/" + slen,
           title: "search len=" + slen + " (" + SOURCE + ")" });
       }
     }
