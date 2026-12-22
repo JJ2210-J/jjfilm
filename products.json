@@ -1,0 +1,77 @@
+{
+  "profile": {
+    "name": "JJ 필름",
+    "handle": "@official.jjfilm",
+    "bio": "별일 아닌 일에, 영화처럼 진심입니다",
+    "links": {
+      "instagram": "",
+      "threads": "",
+      "youtube": "https://www.youtube.com/channel/UCNUuNNCxyMeu7vfRrdH8K_w"
+    }
+  },
+  "ai_video_notice": "이 채널의 영상은 AI로 생성한 광고 영상(CF)이며, 등장인물은 실존 인물이 아닙니다.",
+  "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "ai_notice": "AI로 만든 짧은 반전 CF 속 제품을\n번호로 찾아볼 수 있어요.",
+  "products": [
+    {
+      "no": 1,
+      "cat": "겨울 방한",
+      "store": "쿠팡",
+      "name": "아텍스 실리콘 외풍차단 문풍지 테이프 (반투명 45mm x 5m)",
+      "desc": "창틀·문틈에 붙여 틈새를 막는 반투명 실리콘 테이프 (판매 페이지 기준)",
+      "price": "",
+      "icon": "🪟",
+      "img": "img/p001.jpg",
+      "link": "",
+      "cf_url": ""
+    },
+    {
+      "no": 2,
+      "cat": "겨울 난방",
+      "store": "쿠팡",
+      "name": "시프이컴 PTC 미니 온풍기",
+      "desc": "책상 밑·작은 공간에 두는 PTC 미니 온풍기 (판매 페이지 기준)",
+      "price": "",
+      "icon": "🔥",
+      "img": "img/p002.jpg",
+      "link": "",
+      "cf_url": ""
+    },
+    {
+      "no": 3,
+      "cat": "겨울 난방",
+      "store": "쿠팡",
+      "name": "한일의료기 탄소열선 전기요 (소형 1인용 67.5x180cm)",
+      "desc": "탄소열선 전기요 · 소형 1인용 67.5x180cm 옵션 기준 (판매 페이지 기준)",
+      "price": "",
+      "icon": "🛏️",
+      "img": "img/p003.jpg",
+      "link": "",
+      "cf_url": ""
+    },
+    {
+      "no": 4,
+      "cat": "겨울 차량",
+      "store": "쿠팡",
+      "name": "메이튼 마그네틱 성에방지커버 + 사이드미러 커버 세트 (블랙박스 오픈)",
+      "desc": "앞유리를 덮는 누빔 커버와 사이드미러 커버 2개 세트 (판매 페이지 기준)",
+      "price": "",
+      "icon": "🚗",
+      "img": "img/p004.jpg",
+      "link": "",
+      "cf_url": ""
+    },
+    {
+      "no": 5,
+      "cat": "정리 수납",
+      "store": "쿠팡",
+      "name": "코멧 원터치 접이식 다용도 이동식 선반",
+      "desc": "접었다 펼쳐 쓰는 바퀴 달린 3단 선반 (상품 사진 기준)",
+      "price": "",
+      "icon": "🗄️",
+      "img": "img/p005.jpg",
+      "link": "",
+      "cf_url": ""
+    }
+  ]
+}
