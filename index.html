@@ -84,6 +84,7 @@
   .soc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);text-decoration:none;background:var(--card);
        border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:border-color .15s;}
   .soc:hover{border-color:var(--ink);}
+  .soc.biz{border-color:var(--rose);}
   .soc svg{width:14px;height:14px;flex-shrink:0;}
 
   /* 진열대 */
@@ -206,6 +207,7 @@
 
   <footer>
     <div class="brand">© JJ 필름 JJ FILM</div>
+    <div id="bizFoot" hidden></div>
     <div>영상은 AI로 만든 광고 연출이에요 · 제품 설명은 직접 써 본 후기가 아니라 판매 페이지 기준이에요.</div>
     <div>가격·재고는 판매 페이지에서 바뀔 수 있어요. 사기 전에 판매 페이지를 꼭 확인해 주세요.</div>
   </footer>
@@ -371,6 +373,16 @@ function socialHtml(links){
     '<a class="soc" data-ch="' + s.key + '" href="' + E(safeUrl(links[s.key])) + '" target="_blank" rel="noopener">' + s.icon + E(s.label) + '</a>'
   ).join("");
 }
+/* 12-24 광고·협업 문의: 누르면 메일 앱이 열림 · 주소는 products.json profile.email 한 곳 */
+function bizMail(){
+  const m = String((DATA.profile || {}).email || "").trim();
+  return /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(m) ? m : "";
+}
+function mailHref(m){ return "mailto:" + m + "?subject=" + encodeURIComponent("[JJ 필름] 광고·협업 문의"); }
+function bizHtml(){
+  const m = bizMail();
+  return m ? '<a class="soc biz" data-ch="bizmail" href="' + E(mailHref(m)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>비즈니스 문의</a>' : "";
+}
 function bindSocial(el){
   if (!el || el.dataset.bound) return;
   el.dataset.bound = "1";
@@ -398,7 +410,12 @@ function renderProfile(){
   }
   if (DATA.ai_video_notice && $("aiVideo")) $("aiVideo").innerHTML = EBR(DATA.ai_video_notice);
   if (DATA.disclosure) $("disclosure").innerHTML = EBR(DATA.disclosure);
-  $("socials").innerHTML = socialHtml(pf.links || {});
+  $("socials").innerHTML = socialHtml(pf.links || {}) + bizHtml();
+  const bm = bizMail(), bf = $("bizFoot");
+  if (bf) {
+    bf.hidden = !bm;
+    if (bm) { bf.innerHTML = '광고·제작·협업 문의 <a data-ch="bizmail" href="' + E(mailHref(bm)) + '">' + E(bm) + '</a>'; bindSocial(bf); }
+  }
   bindSocial($("socials"));
 }
 
